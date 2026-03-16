@@ -1,0 +1,36 @@
+image: maven:3.9.4-eclipse-temurin-21
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+variables:
+  MAVEN_USER_HOME: "$CI_PROJECT_DIR/.m2"
+
+cache:
+  key: $CI_COMMIT_REF_SLUG
+  paths:
+    - .m2/repository
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - mvn clean install -Dmaven.test.skip=true
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 hour
+
+test:
+  stage: test
+  needs: [build]
+  script:
+    - mvn test -B
+  artifacts:
+    reports:
+      junit: target/surefire-reports/*.xml
