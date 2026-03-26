@@ -147,11 +147,11 @@ public class Main {
             return;
         }
 
-        System.out.println("\n--- " + p.name.toUpperCase() + " ---");
-        System.out.println("Height : " + p.height);
-        System.out.println("Weight : " + p.weight);
-        System.out.println("Types  : " + p.types);
-        System.out.println("Base XP: " + p.baseExperience);
+        System.out.println("\n--- " + p.getName().toUpperCase() + " ---");
+        System.out.println("Height : " + p.getHeight());
+        System.out.println("Weight : " + p.getWeight());
+        System.out.println("Types  : " + p.getTypes());
+        System.out.println("Base XP: " + p.getBaseExperience());
         System.out.println("Raw    : " + p.toString());
     }
 
